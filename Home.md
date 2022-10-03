@@ -1,1 +1,1 @@
-Welcome to the webapi-b4j wiki!
+Welcome to the Web API Server Template wiki!
