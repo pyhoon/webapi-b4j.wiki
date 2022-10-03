@@ -1,19 +1,8 @@
 # Installation
 
-1. Download "Web.API.Server.1.15.b4xtemplate" from Release (https://github.com/pyhoon/webapi-b4j/releases). Rename it to "Web API Server (1.15).b4xtemplate".
-2. Copy the "Web API Server (1.15).b4xtemplate" file into B4J Additional Libraries folder.
-3. Open B4J and create a new project with "Web API" template. Give the project a name, for e.g. WebAPI
-4. Run the project in Debug or Release mode. You will see something like this in the Logs:
-```
-Web API Server (version = 1.15) is running on port 19800
-Open the following URL from your web browser
-http://127.0.0.1:19800/v1/
-```
-5. Copy the URL showed in Logs and open it using your web browser.
-6. To connect to MySQL server, go to Objects folder and open "config.ini".
-7. Edit the root password at line #42 (second last line). Save the file.
-8. In B4J project, comment the line '#AdditionalJar: sqlite-jdbc-3.39.3.0 and uncomment the line #AdditionalJar: mysql-connector-java-5.1.49-bin. (Make sure you are using the correct version of connector)
-9. Follow step #4 to #5 above.
+1. Download "Web.API.Server.1.15.b4xtemplate" from Release (https://github.com/pyhoon/webapi-b4j/releases).
+2. Rename it to "Web API Server (1.15).b4xtemplate".
+2. Copy the "Web API Server (1.15).b4xtemplate" file into your B4J **Additional Libraries** folder.
 
 # Additional Libraries
 This project template depends on following libraries (already included by default in B4J installation):
@@ -24,7 +13,9 @@ This project template depends on following libraries (already included by defaul
 - jSQL
 
 # Configuration
-The server configuration is set using **config.ini** file inside the Objects folder
+The server configuration is set using **config.ini** file inside the Objects folder.
+
+Lines starting with '#' are comments.
 
 ## Database
 
@@ -41,6 +32,8 @@ webapi.db is the sqlite database file that will be created and used to stored th
 In B4J project, make sure the line '#AdditionalJar: sqlite-jdbc-3.39.3.0' is uncomment.
 
 Make sure you are using the correct version of SQLite library.
+
+queries-sqlite.ini contains the SQL commands to create database schema and usage inside the application for Create-Read-Update-Delete (CRUD) operations.
 
 ### MySQL
 ```
@@ -60,3 +53,25 @@ Update the database user (default=root) and password (default=password).
 In B4J project, make sure the line '#AdditionalJar: mysql-connector-java-5.1.49-bin' is uncomment.
 
 Make sure you are using the correct version of MySQL Connector library.
+
+queries-mysql.ini contains the SQL commands to create database schema and usage inside the application for Create-Read-Update-Delete (CRUD) operations.
+
+## Directory Structure
+
+### Files
+
+Contains the html files as template to generate the front-end
+
+### Objects
+
+Contains the configuration files. SQLite database will be created here. If you compile the project as Release, the published jar will be generated here. There will be extra files for help generated for publishing the application in production. www folder is also keep inside this folder.
+
+### www
+
+Contains the public accessible asset files such as css, img, js and webfonts. This template is using Bootstrap 4, Font Awesome 5 Free Solid and jQuery v3.4.0.
+
+# Deployment
+
+This project generates a compiled Java Archived (JAR) file which can be deployed to Windows or Linux server. You can upload the jar to your favourite virtual private server (VPS). You can use the nohup command to run the jar in a Linux server.
+
+You can also setup secure connection using Let's Encrypt certificate and update the server port in config.ini settings.
